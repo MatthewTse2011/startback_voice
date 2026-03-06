@@ -24,11 +24,11 @@ html,body{
   -webkit-tap-highlight-color:transparent;
 }
 #speech-overlay .tap-icon{
-  font-size:5rem;margin-bottom:1.5rem;
+  font-size:6rem;margin-bottom:1.5rem;
   animation:pulse 1.4s ease-in-out infinite;
 }
-#speech-overlay .tap-text{font-size:2rem;font-weight:bold;}
-#speech-overlay .tap-sub{font-size:1rem;margin-top:.6rem;opacity:.7;}
+#speech-overlay .tap-text{font-size:2.8rem;font-weight:bold;}
+#speech-overlay .tap-sub{font-size:1.3rem;margin-top:.8rem;opacity:.7;}
 @keyframes pulse{
   0%,100%{transform:scale(1);opacity:1}
   50%{transform:scale(1.18);opacity:.65}
@@ -38,7 +38,7 @@ html,body{
 #no-speech-banner{
   display:none;position:fixed;top:0;left:0;right:0;
   background:#e74c3c;color:#fff;text-align:center;
-  padding:.55rem;font-size:.95rem;z-index:500;
+  padding:.7rem;font-size:1.2rem;z-index:500;
 }
 
 /* ── App container ── */
@@ -46,61 +46,63 @@ html,body{
   min-height:100vh;
   display:flex;flex-direction:column;
   align-items:center;justify-content:flex-start;
-  padding:1.2rem 1rem 2rem;
+  padding:1rem .7rem 2rem;
 }
 
 /* ── Header ── */
-.header-title{font-size:1.5rem;font-weight:bold;text-align:center;margin-top:.5rem;}
-.header-sub{font-size:.95rem;text-align:center;opacity:.75;margin-top:.25rem;margin-bottom:1rem;}
+.header-title{font-size:1.8rem;font-weight:bold;text-align:center;margin-top:.4rem;}
+.header-sub{font-size:1.1rem;text-align:center;opacity:.75;margin-top:.2rem;margin-bottom:.8rem;}
 
 /* ── Progress ── */
-#progress-area{width:100%;max-width:700px;margin-bottom:1.2rem;}
-#progress-text{font-size:1.2rem;font-weight:bold;text-align:center;margin-bottom:.45rem;}
-#progress-bar-bg{width:100%;height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;}
-#progress-bar-fill{height:100%;width:0;background:#66d9a0;border-radius:5px;transition:width .4s ease;}
+#progress-area{width:100%;max-width:700px;margin-bottom:1rem;}
+#progress-text{font-size:1.6rem;font-weight:bold;text-align:center;margin-bottom:.5rem;}
+#progress-bar-bg{width:100%;height:12px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;}
+#progress-bar-fill{height:100%;width:0;background:#66d9a0;border-radius:6px;transition:width .4s ease;}
 
 /* ── Question card ── */
 #question-card{
   background:#fff;color:#222;border-radius:16px;
-  padding:1.8rem 1.6rem 1.2rem;
+  padding:1.6rem 1.2rem 1rem;
   width:100%;max-width:700px;text-align:center;
   box-shadow:0 8px 32px rgba(0,0,0,.3);
-  margin-bottom:1.4rem;
+  margin-bottom:1.2rem;
 }
-#question-number{font-size:.95rem;color:#999;margin-bottom:.4rem;}
-#question-text{font-size:1.55rem;font-weight:bold;line-height:1.7;}
+#question-number{font-size:1.2rem;color:#999;margin-bottom:.35rem;font-weight:bold;}
+#question-text{font-size:2rem;font-weight:bold;line-height:1.75;}
 #replay-btn{
   display:inline-block;margin-top:1rem;
-  padding:.45rem 1.4rem;
+  padding:.6rem 1.8rem;
   background:#ececec;color:#555;border:none;border-radius:25px;
-  font-size:1.05rem;cursor:pointer;transition:background .2s;
+  font-size:1.3rem;cursor:pointer;transition:background .2s;
   -webkit-tap-highlight-color:transparent;
 }
 #replay-btn:hover{background:#ddd;}
 
-/* ── Answers area ── */
+/* ── Answers area — ALWAYS single column ── */
 #answers-area{
   width:100%;max-width:700px;
-  display:grid;gap:.9rem;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.75rem;
 }
-#answers-area.two-col{grid-template-columns:1fr 1fr;}
-#answers-area.five-col{grid-template-columns:1fr;}
 
 .answer-btn{
-  border:none;border-radius:12px;
-  padding:1.6rem 1rem;
-  font-size:1.45rem;font-weight:bold;
+  border:none;border-radius:14px;
+  padding:1.5rem 1rem;
+  font-size:2rem;font-weight:bold;
   color:#fff;cursor:pointer;
   transition:transform .12s,opacity .12s;
   box-shadow:0 5px 0 rgba(0,0,0,.22);
   text-align:center;user-select:none;
   -webkit-tap-highlight-color:transparent;
+  min-height:4.5rem;
+  display:flex;align-items:center;justify-content:center;
 }
-.answer-btn:active:not(.locked){transform:scale(.95);}
-.answer-btn.locked{pointer-events:none;opacity:.4;filter:grayscale(.3);}
+.answer-btn:active:not(.locked){transform:scale(.96);}
+.answer-btn.locked{pointer-events:none;opacity:.35;filter:grayscale(.3);}
 .answer-btn.selected{
-  transform:scale(1.06);opacity:1!important;filter:none!important;
-  box-shadow:0 0 0 4px #fff,0 5px 0 rgba(0,0,0,.22);
+  transform:scale(1.04);opacity:1!important;filter:none!important;
+  box-shadow:0 0 0 5px #fff,0 5px 0 rgba(0,0,0,.22);
 }
 
 .clr-red{background:#e21b3c;}
@@ -113,17 +115,17 @@ html,body{
 #result-screen{display:none;width:100%;max-width:700px;text-align:center;}
 .result-card{
   background:#fff;color:#333;border-radius:16px;
-  padding:2rem 1.6rem;
+  padding:2rem 1.4rem;
   box-shadow:0 8px 32px rgba(0,0,0,.3);
   margin-bottom:1.5rem;
 }
-.result-msg{font-size:1.2rem;line-height:1.85;margin-bottom:1.6rem;text-align:left;}
-.result-scores{font-size:1.8rem;font-weight:bold;color:#46178f;}
-.result-scores span{display:block;margin:.4rem 0;}
-.result-credit{font-size:.85rem;color:#aaa;margin-top:1.2rem;}
+.result-msg{font-size:1.6rem;line-height:1.9;margin-bottom:1.8rem;text-align:left;}
+.result-scores{font-size:2.4rem;font-weight:bold;color:#46178f;}
+.result-scores span{display:block;margin:.5rem 0;}
+.result-credit{font-size:1rem;color:#aaa;margin-top:1.4rem;}
 #restart-btn{
-  padding:1.1rem 2.8rem;background:#66d9a0;color:#fff;
-  border:none;border-radius:30px;font-size:1.4rem;font-weight:bold;
+  padding:1.2rem 3rem;background:#66d9a0;color:#fff;
+  border:none;border-radius:30px;font-size:1.8rem;font-weight:bold;
   cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);
   transition:background .2s;
   -webkit-tap-highlight-color:transparent;
@@ -133,13 +135,12 @@ html,body{
 /* ── Quiz wrapper ── */
 #quiz-area{width:100%;display:flex;flex-direction:column;align-items:center;}
 
-/* ── Responsive tweaks ── */
-@media(max-width:480px){
-  .header-title{font-size:1.25rem;}
-  #question-text{font-size:1.25rem;}
-  .answer-btn{font-size:1.2rem;padding:1.3rem .8rem;}
-  .result-msg{font-size:1.05rem;}
-  .result-scores{font-size:1.5rem;}
+/* ── Extra large screens (iPad etc.) ── */
+@media(min-width:600px){
+  #question-text{font-size:2.4rem;}
+  .answer-btn{font-size:2.2rem;padding:1.8rem 1.2rem;}
+  .result-msg{font-size:1.8rem;}
+  .result-scores{font-size:2.8rem;}
 }
 </style>
 </head>
@@ -209,7 +210,6 @@ html,body{
     }
   ];
 
-  var BTN_COLORS_2 = ['clr-red','clr-blue'];
   var BTN_COLORS_5 = ['clr-green','clr-blue','clr-gold','clr-orange','clr-red'];
 
   /* ═══════════════════ STATE ═══════════════════ */
@@ -242,7 +242,6 @@ html,body{
       elBanner.style.display  = 'block';
       startQuiz();
     } else {
-      // Pre-load voices (some browsers load async)
       window.speechSynthesis.getVoices();
       elOverlay.addEventListener('click', onOverlayTap);
     }
@@ -253,7 +252,6 @@ html,body{
   function onOverlayTap() {
     speechEnabled = true;
     elOverlay.style.display = 'none';
-    // Unlock audio context on iOS / Safari
     var dummy = new SpeechSynthesisUtterance('');
     dummy.lang = 'zh-HK';
     dummy.volume = 0;
@@ -274,29 +272,26 @@ html,body{
     locked = false;
     var q = questions[currentIndex];
 
-    // Progress
-    elProgressTxt.textContent   = '第 ' + (currentIndex + 1) + ' / 9 題';
-    elProgressBar.style.width   = ((currentIndex + 1) / 9 * 100) + '%';
+    elProgressTxt.textContent = '第 ' + (currentIndex + 1) + ' / 9 題';
+    elProgressBar.style.width = ((currentIndex + 1) / 9 * 100) + '%';
 
-    // Question text
     elQNum.textContent  = '問題 ' + (currentIndex + 1);
     elQText.textContent = q.text;
 
-    // Build answer buttons
     elAnswers.innerHTML = '';
 
     if (q.type === 'yesno') {
-      elAnswers.className = 'two-col';
-      addButton('同意',   1, BTN_COLORS_2[0]);
-      addButton('不同意', 0, BTN_COLORS_2[1]);
+      addButton('同意',   1, 'clr-red');
+      addButton('不同意', 0, 'clr-blue');
     } else {
-      elAnswers.className = 'five-col';
       q.options.forEach(function (opt, i) {
         addButton(opt.label, opt.value, BTN_COLORS_5[i]);
       });
     }
 
-    // Voice
+    // Scroll to top for each question
+    window.scrollTo(0, 0);
+
     speakQuestion();
     startRepeatTimer();
   }
@@ -314,11 +309,9 @@ html,body{
     if (locked) return;
     locked = true;
 
-    // Kill speech & timer immediately
     stopRepeatTimer();
     if (speechOK) window.speechSynthesis.cancel();
 
-    // Visual feedback
     var all = elAnswers.querySelectorAll('.answer-btn');
     for (var i = 0; i < all.length; i++) all[i].classList.add('locked');
     btn.classList.remove('locked');
@@ -338,13 +331,16 @@ html,body{
 
   /* ═══════════════════ RESULT ═══════════════════ */
   function showResult() {
+    stopRepeatTimer();
+    if (speechOK) window.speechSynthesis.cancel();
+
     elQuiz.style.display   = 'none';
     elResult.style.display = 'block';
 
     var totalScore = 0, subScore = 0;
     for (var i = 0; i < answers.length; i++) {
       totalScore += answers[i];
-      if (i >= 4) subScore += answers[i];   // Q5–Q9 → indices 4‑8
+      if (i >= 4) subScore += answers[i];
     }
 
     elResultMsg.textContent =
@@ -354,6 +350,8 @@ html,body{
     elResultScore.innerHTML =
       '<span>小計: ' + subScore   + ' / 5</span>' +
       '<span>總計: ' + totalScore + ' / 9</span>';
+
+    window.scrollTo(0, 0);
   }
 
   /* ═══════════════════ RESTART ═══════════════════ */
@@ -372,7 +370,6 @@ html,body{
     utter.lang = 'zh-HK';
     utter.rate = 0.9;
 
-    // Try to pick a Cantonese voice
     var voices = window.speechSynthesis.getVoices();
     for (var v = 0; v < voices.length; v++) {
       var vl = voices[v].lang || '';
@@ -398,10 +395,9 @@ html,body{
     }
   }
 
-  // Handle async voice list loading
   if (speechOK && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
     window.speechSynthesis.onvoiceschanged = function () {
-      window.speechSynthesis.getVoices(); // cache
+      window.speechSynthesis.getVoices();
     };
   }
 
